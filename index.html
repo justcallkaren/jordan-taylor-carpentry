@@ -22,24 +22,46 @@
   .logo span { color: var(--wood-light); }
   nav a { color: var(--cream); text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; }
   nav a:hover { color: var(--sand); }
-  .hero { background: linear-gradient(rgba(62,39,35,0.72), rgba(62,39,35,0.72)), url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1600&q=80') center/cover no-repeat; color: var(--cream); text-align: center; padding: 7rem 1.5rem; }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; max-width: 800px; margin: 0 auto 1rem; }
-  .hero p { font-size: 1.15rem; max-width: 600px; margin: 0 auto 2rem; color: var(--sand); }
+  .hero { background: linear-gradient(rgba(62,39,35,0.78), rgba(62,39,35,0.78)), url('images/hero.svg') center/cover no-repeat; color: var(--cream); text-align: center; padding: 7rem 1.5rem; max-width: none; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.15; text-wrap: balance; font-weight: 700; max-width: 800px; margin: 0 auto 1rem; }
+  .hero p { font-size: clamp(1rem, 1.5vw, 1.15rem); max-width: 600px; margin: 0 auto 2rem; color: var(--sand); }
   .btn { display: inline-block; background: var(--accent); color: var(--cream); padding: 0.85rem 2rem; border-radius: 4px; text-decoration: none; font-weight: 600; transition: background 0.2s; }
   .btn:hover { background: var(--wood-mid); }
   section { padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
   h2 { font-size: 1.8rem; color: var(--wood-dark); margin-bottom: 0.5rem; text-align: center; }
   .sub { text-align: center; color: var(--muted); margin-bottom: 2.5rem; }
-  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
-  .card { background: var(--sand); border-radius: 8px; padding: 1.75rem; border-top: 4px solid var(--accent); }
+  .services { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: stretch; }
+  .card { background: var(--sand); border-radius: 8px; border-top: 4px solid var(--accent); overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+  .card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .card-body { padding: 1.25rem; flex: 1; }
   .card h3 { color: var(--wood-dark); margin-bottom: 0.5rem; }
   .card p { color: var(--muted); font-size: 0.95rem; }
   .about { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
-  .about-text { flex: 1; min-width: 280px; }
-  .about-photo { flex: 1; min-width: 280px; background: var(--wood-light); border-radius: 8px; height: 280px; display: flex; align-items: center; justify-content: center; color: var(--cream); font-size: 0.9rem; }
+  .about-text { flex: 1 1 320px; min-width: 0; }
+  .about-photo { flex: 1 1 320px; min-width: 0; max-width: 440px; margin: 0 auto; }
+  .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
+  .contact-block { width: 100%; max-width: 520px; margin: 0 auto; background: var(--sand); border-radius: 8px; padding: 2rem; overflow-wrap: anywhere; }
+  .contact-block input, .contact-block select, .contact-block textarea { display: block; width: 100%; max-width: 100%; font: inherit; }
+  img { max-width: 100%; }
+  @media (min-width: 641px) and (max-width: 1099px) {
+    .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1100px) {
+    .services { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+  }
   footer { background: var(--wood-dark); color: var(--sand); text-align: center; padding: 2rem 1.5rem; font-size: 0.9rem; }
   footer a { color: var(--wood-light); }
-  @media (max-width: 640px) { header { flex-direction: column; gap: 0.75rem; } nav a { margin: 0 0.5rem; } }
+  @media (max-width: 640px) {
+    header { flex-direction: column; gap: 0.5rem; padding: 0.85rem 1rem; text-align: center; }
+    .logo { font-size: 1.2rem; line-height: 1.3; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1rem; }
+    nav a { margin: 0; padding: 0.25rem 0; }
+    .hero { padding: 3.75rem 1.25rem; }
+    section { padding-top: 3rem; padding-bottom: 3rem; }
+    h2 { font-size: 1.6rem; }
+    .contact-block { padding: 1.25rem; }
+    .contact-block .btn { display: block; width: 100%; text-align: center; }
+  }
 </style>
 </head>
 <body>
@@ -51,6 +73,7 @@
     <a href="#contact">Contact</a>
   </nav>
 </header>
+<!-- REPLACE: Hero background photo, ~1920x1080 JPG (set in CSS on .hero) -->
 <section class="hero">
   <h1>Craftsmanship You Can Trust</h1>
   <p>Finished carpentry, general repairs, and quality workmanship across Rhode Island. Small jobs to full remodels, done right the first time.</p>
@@ -60,10 +83,26 @@
   <h2>What We Do</h2>
   <p class="sub">From fine finish work to everyday fixes, every job gets the same care.</p>
   <div class="services">
-    <div class="card"><h3>Finished Carpentry</h3><p>Trim, molding, built-ins, custom shelving, and detail work that makes a space feel finished.</p></div>
-    <div class="card"><h3>General Repairs</h3><p>Doors, windows, drywall patches, deck fixes, and the odd jobs that pile up around the house.</p></div>
-    <div class="card"><h3>Renovations</h3><p>Kitchen and bath updates, flooring, and room transformations planned and executed cleanly.</p></div>
-    <div class="card"><h3>Maintenance Plans</h3><p>Seasonal checkups and priority scheduling for homeowners who want one reliable call.</p></div>
+    <div class="card">
+      <!-- REPLACE: Finished Carpentry photo, ~800x600 JPG -->
+      <img src="images/service-1.svg" alt="Placeholder for a Finished Carpentry photo" width="800" height="600" loading="lazy">
+      <div class="card-body"><h3>Finished Carpentry</h3><p>Trim, molding, built-ins, custom shelving, and detail work that makes a space feel finished.</p></div>
+    </div>
+    <div class="card">
+      <!-- REPLACE: General Repairs photo, ~800x600 JPG -->
+      <img src="images/service-2.svg" alt="Placeholder for a General Repairs photo" width="800" height="600" loading="lazy">
+      <div class="card-body"><h3>General Repairs</h3><p>Doors, windows, drywall patches, deck fixes, and the odd jobs that pile up around the house.</p></div>
+    </div>
+    <div class="card">
+      <!-- REPLACE: Renovations photo, ~800x600 JPG -->
+      <img src="images/service-3.svg" alt="Placeholder for a Renovations photo" width="800" height="600" loading="lazy">
+      <div class="card-body"><h3>Renovations</h3><p>Kitchen and bath updates, flooring, and room transformations planned and executed cleanly.</p></div>
+    </div>
+    <div class="card">
+      <!-- REPLACE: Maintenance Plans photo, ~800x600 JPG -->
+      <img src="images/service-4.svg" alt="Placeholder for a Maintenance Plans photo" width="800" height="600" loading="lazy">
+      <div class="card-body"><h3>Maintenance Plans</h3><p>Seasonal checkups and priority scheduling for homeowners who want one reliable call.</p></div>
+    </div>
   </div>
 </section>
 <section id="about">
@@ -74,13 +113,16 @@
       <p>Jordan Taylor is a Rhode Island carpenter focused on self-employed work across finish carpentry and general repairs. Every project is estimated honestly, scheduled clearly, and cleaned up before the day ends.</p>
       <p style="margin-top:1rem">Serving South County, Providence, and the surrounding areas. Licensed and insured placeholder details to be confirmed.</p>
     </div>
-    <div class="about-photo">Photo of Jordan — placeholder</div>
+    <div class="about-photo">
+      <!-- REPLACE: Jordan's photo, ~800x1000 JPG -->
+      <img src="images/jordan.svg" alt="Placeholder for a portrait of Jordan Taylor" width="800" height="1000" loading="lazy">
+    </div>
   </div>
 </section>
 <section id="contact">
   <h2>Contact</h2>
   <p class="sub">Tell us about the job. We'll get back to you within one business day.</p>
-  <div style="max-width:520px;margin:0 auto;background:var(--sand);border-radius:8px;padding:2rem;">
+  <div class="contact-block">
     <p><strong>Phone:</strong> (401) 555-0142</p>
     <p style="margin-top:0.5rem"><strong>Email:</strong> jordan@jordantaylorcarpentry.com</p>
     <p style="margin-top:0.5rem"><strong>Service area:</strong> Rhode Island, placeholder radius</p>
