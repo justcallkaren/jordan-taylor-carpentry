@@ -22,7 +22,8 @@
   .logo span { color: var(--wood-light); }
   nav a { color: var(--cream); text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; }
   nav a:hover { color: var(--sand); }
-  .hero { background: linear-gradient(rgba(62,39,35,0.78), rgba(62,39,35,0.78)), url('images/hero.svg') center/cover no-repeat; color: var(--cream); text-align: center; padding: 7rem 1.5rem; max-width: none; }
+  .hero { background: linear-gradient(rgba(62,39,35,0.70), rgba(62,39,35,0.70)), url('images/hero.jpg') center/cover no-repeat; color: var(--cream); text-align: center; padding: 7rem 1.5rem; max-width: none; }
+  .hero { background-position: center 61%; }
   .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.15; text-wrap: balance; font-weight: 700; max-width: 800px; margin: 0 auto 1rem; }
   .hero p { font-size: clamp(1rem, 1.5vw, 1.15rem); max-width: 600px; margin: 0 auto 2rem; color: var(--sand); }
   .btn { display: inline-block; background: var(--accent); color: var(--cream); padding: 0.85rem 2rem; border-radius: 4px; text-decoration: none; font-weight: 600; transition: background 0.2s; }
@@ -46,6 +47,21 @@
   @media (min-width: 641px) and (max-width: 1099px) {
     .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  @media (min-width: 641px) {
+    .hero { min-height: 620px; display: flex; flex-direction: column; justify-content: center; padding-top: 5rem; padding-bottom: 5rem; }
+    .hero .btn { align-self: center; }
+  }
+  @media (min-width: 1000px) {
+    .hero {
+      text-align: left;
+      align-items: flex-start;
+      padding-left: max(2rem, calc((100% - 1100px) / 2 + 1.5rem));
+      background-image: linear-gradient(90deg, rgba(62,39,35,0.84) 0%, rgba(62,39,35,0.76) 52%, rgba(62,39,35,0.48) 100%), url('images/hero.jpg');
+    }
+    .hero h1 { max-width: 460px; margin-left: 0; margin-right: 0; }
+    .hero p { max-width: 460px; margin-left: 0; margin-right: 0; }
+    .hero .btn { align-self: flex-start; }
+  }
   @media (min-width: 1100px) {
     .services { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
   }
@@ -58,6 +74,7 @@
     nav a { margin: 0; padding: 0.25rem 0; }
     .hero { padding: 3.75rem 1.25rem; }
     section { padding-top: 3rem; padding-bottom: 3rem; }
+    .hero { background-position: 100% center; }
     h2 { font-size: 1.6rem; }
     .contact-block { padding: 1.25rem; }
     .contact-block .btn { display: block; width: 100%; text-align: center; }
@@ -73,7 +90,7 @@
     <a href="#contact">Contact</a>
   </nav>
 </header>
-<!-- REPLACE: Hero background photo, ~1920x1080 JPG (set in CSS on .hero) -->
+<!-- PHOTO: Hero background, images/hero.jpg, 1920x1200 (set in CSS on .hero) -->
 <section class="hero">
   <h1>Craftsmanship You Can Trust</h1>
   <p>Finished carpentry, general repairs, and quality workmanship across Rhode Island. Small jobs to full remodels, done right the first time.</p>
@@ -89,8 +106,8 @@
       <div class="card-body"><h3>Finished Carpentry</h3><p>Trim, molding, built-ins, custom shelving, and detail work that makes a space feel finished.</p></div>
     </div>
     <div class="card">
-      <!-- REPLACE: General Repairs photo, ~800x600 JPG -->
-      <img src="images/service-2.svg" alt="Placeholder for a General Repairs photo" width="800" height="600" loading="lazy">
+      <!-- PHOTO: Porch framing, images/service-2.jpg, 800x600 -->
+      <img src="images/service-2.jpg" alt="Wooden framing for a porch beside a house door" width="800" height="600" loading="lazy">
       <div class="card-body"><h3>General Repairs</h3><p>Doors, windows, drywall patches, deck fixes, and the odd jobs that pile up around the house.</p></div>
     </div>
     <div class="card">
@@ -114,8 +131,8 @@
       <p style="margin-top:1rem">Serving South County, Providence, and the surrounding areas. Licensed and insured placeholder details to be confirmed.</p>
     </div>
     <div class="about-photo">
-      <!-- REPLACE: Jordan's photo, ~800x1000 JPG -->
-      <img src="images/jordan.svg" alt="Placeholder for a portrait of Jordan Taylor" width="800" height="1000" loading="lazy">
+      <!-- PHOTO: Jordan's photo, images/jordan.jpg, 800x1000 -->
+      <img src="images/jordan.jpg" alt="Jordan Taylor at work" width="800" height="1000" loading="lazy">
     </div>
   </div>
 </section>

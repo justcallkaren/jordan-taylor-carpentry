@@ -6,13 +6,13 @@ The site will be hosted at https://jordantaylor.billgilberthomes.com
 
 ## Photos to replace
 
-All current images are local SVG placeholders. To use a real photo, put the JPG in `images/` and update the matching reference and alt text in `index.html`. Look for `REPLACE:` in `index.html`.
+Hero, About Jordan, and General Repairs now use real photos. The other three service cards still use local SVG placeholders. To change a photo, save a web-sized copy with all metadata removed into `images/` and update the matching reference and alt text in `index.html`. Do not commit original full-size photos.
 
-| Placeholder file | Location | Suggested photo |
+| Current file | Location | Status |
 | --- | --- | --- |
-| `images/hero.svg` | Hero background (CSS `.hero` rule) | Hero photo, ~1920x1080 JPG |
-| `images/jordan.svg` | About Jordan | Portrait of Jordan, ~800x1000 JPG |
-| `images/service-1.svg` | Finished Carpentry card | Finished carpentry photo, ~800x600 JPG |
-| `images/service-2.svg` | General Repairs card | General repairs photo, ~800x600 JPG |
-| `images/service-3.svg` | Renovations card | Renovations photo, ~800x600 JPG |
-| `images/service-4.svg` | Maintenance Plans card | Maintenance photo, ~800x600 JPG |
+| `images/hero.jpg` | Hero background (CSS `.hero` rule) | Real photo: winter job site with Jordan, 1920x1200 |
+| `images/jordan.jpg` | About Jordan | Real photo: black-and-white portrait of Jordan at work, 800x1000 |
+| `images/service-1.svg` | Finished Carpentry card | Placeholder. REPLACE with finished carpentry photo, ~800x600 JPG |
+| `images/service-2.jpg` | General Repairs card | Real photo: porch framing, 800x600 |
+| `images/service-3.svg` | Renovations card | Placeholder. REPLACE with renovations photo, ~800x600 JPG |
+| `images/service-4.svg` | Maintenance Plans card | Placeholder. REPLACE with maintenance photo, ~800x600 JPG |
